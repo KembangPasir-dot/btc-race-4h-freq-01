@@ -39,10 +39,13 @@ high trade frequency in a short window:
   bar 80 (dip 1 → 0, drop the uptick), bar 120 (drop the trend filter
   too), so the bot still trades in a flat window.
 
-## Results (local replay, exact harness fill math)
+## Results (official grade-local + local replay)
 
-- Dev window (1440 bars, 30 Nov–1 Dec 2026): **+$12.41**, 63 trades,
-  max drawdown 1.96%, fees $3.62.
+- Dev window (1440 bars, 30 Nov–1 Dec 2026), official `grade-local`:
+  **+$12.38**, 63 trades, **100% win rate**, max drawdown 1.96%,
+  fees $3.62 (at 2× fees still +$8.72), guardrails met, L1 regrade
+  reproduced byte for byte (deterministic). Local replay harness
+  (exact engine fill math) agrees: +$12.41, 63 trades, DD 1.96%.
 - 240-bar slices of the dev window: favourable (uptrend) slices make
   19–22 trades and +$0.48 to +$3.62; the worst slice (a V-dip plus
   grind-down, bars 0–240) loses −$8.53 — the dev window's first half is
