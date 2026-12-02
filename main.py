@@ -253,13 +253,17 @@ class Bot:
             if qty <= 0:
                 continue
             if side == "buy":
-                # Lot number = lots held when this one fills (0..8): the
-                # take-profit ladder is 30/40/.../110 bps, so the earliest
-                # lot sells first and later lots ride further. (An
-                # ever-increasing counter would give later lots absurd TPs
-                # that never hit.)
+                # Lot number = lots held when this one fills (0..8).
+                # (An ever-increasing counter would give later lots absurd
+                # TPs that never hit; with the flat 30 bps take-profit the
+                # number only orders the lots.)
+                # The fill bar is THIS bar's index: the fill arrives in
+                # this batch, so bar_index() is the fill bar. (The wire
+                # fill_bar is a millisecond timestamp, not a bar index --
+                # using it would make bars_held hugely negative and the
+                # time exit would never fire.)
                 self.lots.append(
-                    Lot(qty, int(fill["price"]), int(fill.get("fill_bar", self.bar_index())), len(self.lots))
+                    Lot(qty, int(fill["price"]), self.bar_index(), len(self.lots))
                 )
                 self.lot_counter += 1
                 self.total_buys += 1
